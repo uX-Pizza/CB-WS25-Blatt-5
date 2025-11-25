@@ -1,0 +1,3 @@
+int x = 5;
+string name = "Joe";
+bool flag;

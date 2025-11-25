@@ -18,9 +18,9 @@ dependencies {
     antlr 'org.antlr:antlr4:4.13.2'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)  // use current Long-Term Support (LTS) release
-java.sourceCompatibility = JavaVersion.VERSION_25
-java.targetCompatibility = JavaVersion.VERSION_25
+java.toolchain.languageVersion = JavaLanguageVersion.of(23)  // use current Long-Term Support (LTS) release
+java.sourceCompatibility = JavaVersion.VERSION_23
+java.targetCompatibility = JavaVersion.VERSION_23
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
