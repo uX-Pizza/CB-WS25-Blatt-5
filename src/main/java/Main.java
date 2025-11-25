@@ -8,7 +8,7 @@ import org.antlr.v4.runtime.tree.ParseTreeWalker;
 
 public class Main {
   public static void main(String[] args) throws Exception {
-    try (InputStream in = Main.class.getResourceAsStream("/minic/variable_declarations.txt")) {
+    try (InputStream in = Main.class.getResourceAsStream("/minic/call_before_declaration.txt")) {
       String program = new String(in.readAllBytes(), StandardCharsets.UTF_8);
 
       CharStream input = CharStreams.fromString(program);
@@ -29,6 +29,9 @@ public class Main {
 
       System.out.println("\nSymbol Table:");
       SymbolTableBuilder symbolTableBuilder = new SymbolTableBuilder(ast);
+      ParseTreeWalker.DEFAULT.walk(symbolTableBuilder, tree);
+
+      symbolTableBuilder.setSecondRun();
       ParseTreeWalker.DEFAULT.walk(symbolTableBuilder, tree);
     }
   }
